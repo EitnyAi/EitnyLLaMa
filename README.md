@@ -1,13 +1,18 @@
-# Atomic Engine
+<img src="media/eitny-llama.svg" alt="EitnyLLaMa logo" width="112">
+
+# EitnyLLaMa
+
+> A fork of [atomic-llama-cpp-turboquant](https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant), renamed and adapted for Eitny. The authors' copyright and licence stay as they are;
+> the AtomicBot team does not support this version.
 
 **Developer Preview**
 
-Local AI should leave room for the rest of your work. Atomic Engine builds on
+Local AI should leave room for the rest of your work. EitnyLLaMa builds on
 llama.cpp to run a model within a memory budget you set. Model weights, session
 state, and compute buffers share that budget. The engine streams expert weights
 from the original GGUF as needed. On supported configurations, lowering the budget
 frees cached weights while keeping the session alive. On Apple Silicon, Inkling 2
-Mini runs through the same core layers several times, so Atomic Engine prioritizes
+Mini runs through the same core layers several times, so EitnyLLaMa prioritizes
 keeping their expert weights in memory.
 
 ## Run Inkling 2 Mini on Apple Silicon
@@ -17,14 +22,14 @@ tokens and Inkling checks them. With a 14 GiB budget plus 100 MiB for the
 attention cache, this pair generated **105.71 tokens/s** on a 48 GB M4 Max
 in the archive benchmark below. For a fully resident model, see [Run Inkling with DFlash2](#run-inkling-with-dflash2).
 
-### 1. Build Atomic Engine
+### 1. Build EitnyLLaMa
 
 You need the Xcode command line tools, CMake and the Hugging Face CLI (`hf`).
 From a fresh checkout (use branch `codex/inkling-rtx-spark` for the [PR #105](https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant/pull/105) preview):
 
 ```sh
-git clone --branch engine-development https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant.git
-cd atomic-engine
+git clone https://github.com/EitnyAi/EitnyLLaMa.git
+cd EitnyLLaMa
 cmake -S . -B build-metal \
   -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
   -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_TOOLS=ON \
@@ -137,7 +142,7 @@ kept MoE experts on the CPU with `--cpu-moe --no-op-offload` and offloaded the d
 Across Lunch and Sky the change from seven proposals to the combined defaults raised Spark
 decode throughput from 55.07 to 58.40 tokens/s and the laptop from 13.00 to 15.54. Upstream
 target-only decoding on that laptop reached 19.34 tokens/s with the same CPU expert placement.
-[Measurements and hardware configurations](docs/atomic-engine-inkling-dflash2-defaults.json)
+[Measurements and hardware configurations](docs/eitny-llama-inkling-dflash2-defaults.json)
 
 ## Inkling 2 Mini benchmarks
 
@@ -146,20 +151,20 @@ archive excerpt and generated 64 tokens with the model already loaded.
 The figure shows time to first token and generation speed at each memory
 budget. Strata used its own SQ-10 weights and FP16 attention cache.
 
-![Inkling IQ2_M, IQ3_S and Q4_K with the Q8_0 DSpark draft, compared with stock inference and Strata](docs/atomic-engine-inkling-m4-max-comparison.png)
+![Inkling IQ2_M, IQ3_S and Q4_K with the Q8_0 DSpark draft, compared with stock inference and Strata](docs/eitny-llama-inkling-m4-max-comparison.png)
 
 **IQ2_M with fused attention on and off**
 
-![Inkling 2 Mini on Apple M4 Max, TTFT and decode at 8 to 20 GiB plus KV](docs/atomic-engine-inkling-low-bit-metal.png)
+![Inkling 2 Mini on Apple M4 Max, TTFT and decode at 8 to 20 GiB plus KV](docs/eitny-llama-inkling-low-bit-metal.png)
 
-[Timings and output token IDs](docs/atomic-engine-inkling-low-bit-metal.json) · [Benchmark script](tools/expert-source/bench-inkling-metal.py)
+[Timings and output token IDs](docs/eitny-llama-inkling-low-bit-metal.json) · [Benchmark script](tools/expert-source/bench-inkling-metal.py)
 
 ## Credits
 
-Atomic Engine builds on llama.cpp and ggml. Thank you to their maintainers
+EitnyLLaMa builds on llama.cpp and ggml. Thank you to their maintainers
 and contributors for the GGUF tooling, inference runtime and hardware backends
 this project uses. [llama.cpp](https://github.com/ggml-org/llama.cpp) · [ggml](https://github.com/ggml-org/ggml)
 
 Thank you to Tom (@TheTom) for the TurboQuant implementation, reference kernels
-and backend ports that Atomic Engine’s KV cache and weight compression build on.
+and backend ports that EitnyLLaMa’s KV cache and weight compression build on.
 [Tom’s TurboQuant project](https://github.com/TheTom/llama-cpp-turboquant)

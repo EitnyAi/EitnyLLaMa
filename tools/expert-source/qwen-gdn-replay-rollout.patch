@@ -1,6 +1,6 @@
-diff --git a/docs/atomic-engine-release.md b/docs/atomic-engine-release.md
---- a/docs/atomic-engine-release.md
-+++ b/docs/atomic-engine-release.md
+diff --git a/docs/eitny-llama-release.md b/docs/eitny-llama-release.md
+--- a/docs/eitny-llama-release.md
++++ b/docs/eitny-llama-release.md
 @@ -218,7 +218,7 @@
  
  The wide prefill graph writes the selected target layer inputs to the
@@ -26,7 +26,7 @@ diff --git a/docs/atomic-engine-release.md b/docs/atomic-engine-release.md
 +Ornith is excluded. Set `LLAMA_GDN_REPLAY=0` for a snapshot control. The
 +layout is selected at context creation and lasts across live budget changes.
 +Slot files retain the existing state format. The
-+[replay rollout measurements](atomic-engine-qwen-gdn-replay-rollout.json)
++[replay rollout measurements](eitny-llama-qwen-gdn-replay-rollout.json)
 +record stable TTFT and decode at 24 GiB and lower decode throughput with
 +replay at 12 GiB.
  

@@ -1,13 +1,6 @@
 name: Python Type-Check
 
 on:
-  push:
-    paths:
-      - '.github/workflows/python-type-check.yml'
-      - 'ty.toml'
-      - '**.py'
-      - '**/requirements*.txt'
-      # - 'pyrightconfig.json'
   pull_request:
     paths:
       - '.github/workflows/python-type-check.yml'
@@ -15,6 +8,8 @@ on:
       - '**.py'
       - '**/requirements*.txt'
       # - 'pyrightconfig.json'
+
+  workflow_dispatch:
 
 cache-mode: none
 permissions:

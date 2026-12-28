@@ -9,11 +9,11 @@ from pathlib import Path
 import shlex
 
 ROOT = Path(__file__).resolve().parents[2]
-GRID = ROOT / "docs" / "atomic-engine-qwen35-fixed-grid.json"
+GRID = ROOT / "docs" / "eitny-llama-qwen35-fixed-grid.json"
 
 
 def compact_draft_for(model: Path):
-    record = ROOT / "docs" / "atomic-engine-qwen36-low-budget-draft.json"
+    record = ROOT / "docs" / "eitny-llama-qwen36-low-budget-draft.json"
     if not record.is_file():
         return None
     reference = json.loads(record.read_text())["compact_draft"]

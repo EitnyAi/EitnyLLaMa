@@ -1,6 +1,6 @@
-# atomic-engine contributor instructions
+# eitny-llama contributor instructions
 
-These instructions apply throughout this fork. atomic-engine extends llama.cpp with budgeted expert streaming. Keep the fork easy to update from upstream.
+These instructions apply throughout this fork. eitny-llama extends llama.cpp with budgeted expert streaming. Keep the fork easy to update from upstream.
 
 ## Preserve existing functionality first
 

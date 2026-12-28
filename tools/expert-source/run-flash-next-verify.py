@@ -130,8 +130,8 @@ def main():
     args = parser.parse_args()
     if args.out.exists():
         parser.error("output already exists")
-    reference = json.loads((DOCS / "atomic-engine-flash-next-verify-ceiling-8gib.json").read_text())
-    fixtures = json.loads((DOCS / "atomic-engine-flash-next-default-8-16gib.json").read_text())["fixtures"]
+    reference = json.loads((DOCS / "eitny-llama-flash-next-verify-ceiling-8gib.json").read_text())
+    fixtures = json.loads((DOCS / "eitny-llama-flash-next-default-8-16gib.json").read_text())["fixtures"]
     with tempfile.TemporaryDirectory(prefix="flash-verify-") as directory:
         tmp = Path(directory)
         patch = reference["benchmark_patch"]

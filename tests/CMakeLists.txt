@@ -443,4 +443,4 @@ if (TARGET gguf-model-data)
     target_compile_definitions(test-export-graph-ops PRIVATE LLAMA_HF_FETCH)
 endif()
 
-include(atomic-engine.cmake)
+include(eitny-llama.cmake)

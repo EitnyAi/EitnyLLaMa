@@ -63,7 +63,7 @@ def post(url, payload):
 
 def fixed_prompt(url):
     # The original benchmark repeated the archive without a separator and cropped native token IDs.
-    text = (ROOT / "docs/atomic-engine-qwen38-context.txt").read_text(encoding="utf-8") * 2
+    text = (ROOT / "docs/eitny-llama-qwen38-context.txt").read_text(encoding="utf-8") * 2
     with post(url + "/tokenize", dict(content=text, add_special=False, parse_special=False)) as response:
         tokens = json.load(response)["tokens"][:4000]
     if len(tokens) != 4000 or hashlib.sha256(struct.pack("<4000i", *tokens)).hexdigest() != PROMPT_SHA256:
@@ -156,7 +156,7 @@ def main():
     parser.add_argument("--draft-depth", type=int, choices=(3, 4, 7), help="DSpark proposals per round (default: model profile)")
     parser.add_argument("--compare-draft", type=Path, help="Compare another draft against --draft in two opposite orders")
     parser.add_argument("--budgets", type=int, nargs="+", choices=BUDGETS, default=BUDGETS,
-                        help="Atomic Engine budgets in GiB, each with an extra 100 MiB for KV (default: 8 to 20, step 2)")
+                        help="EitnyLLaMa budgets in GiB, each with an extra 100 MiB for KV (default: 8 to 20, step 2)")
     parser.add_argument("--output-dir", type=Path, default=ROOT / ".work/inkling-bench",
                         help="parent directory for a new result directory per invocation")
     args = parser.parse_args()
@@ -170,7 +170,7 @@ def main():
         if not args.compare_draft.is_file() or args.compare_draft.samefile(args.draft):
             parser.error("--compare-draft requires a different local draft GGUF")
     if args.stock_server.samefile(args.server):
-        parser.error("Use separate stock and Atomic Engine server binaries")
+        parser.error("Use separate stock and EitnyLLaMa server binaries")
     if args.model:
         models = {args.model.stem: args.model.expanduser().resolve()}
     else:
