@@ -1,8 +1,7 @@
 name: "PR video demo label"
 
 on:
-  pull_request_target:
-    types: [opened, edited, reopened, synchronize]
+  workflow_dispatch:
 
 cache-mode: none
 permissions:
